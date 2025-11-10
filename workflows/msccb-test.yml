@@ -1,0 +1,38 @@
+# GitHub Actions Workflow for MSCCB v1.0
+# This workflow automatically runs the 50-step simulation
+# on every push to the main branch, ensuring the code
+# remains valid and executable.
+
+name: MSCCB Validation Run
+
+# Triggers the workflow on pushes to the main branch or manual dispatch
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  run-msccb-simulation:
+    # Use the latest standard virtual environment provided by GitHub
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Check out the repository code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Set up the Python environment
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # Step 3: Install dependencies (This is the step that fixes our error)
+      - name: Install required Python packages
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy networkx matplotlib
+
+      # Step 4: Run the MSCCB script
+      - name: Execute MSCCB v1.0 (50-step test run)
+        run: python msccb_v1.py
